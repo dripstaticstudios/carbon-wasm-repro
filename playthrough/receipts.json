@@ -1,0 +1,108 @@
+﻿[
+ {
+  "browser": "Chrome/158.0.8127.37"
+ },
+ {
+  "page": "carbon-live.html",
+  "audit": {
+   "calls": 32,
+   "triangles": 30252,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "frame": 63,
+   "mode": "live-wasm",
+   "carbonOutputSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
+   "hashMatchesNative": true,
+   "wasmSha256": "8d4eec4caacd0d21252bc77bd71ba40eb43cdbf77076cf942d855b10a7ca7964",
+   "carbonFrames": 720,
+   "carbonValues": 15840
+  },
+  "webgl": {
+   "ok": true,
+   "vendor": "Google Inc. (NVIDIA)",
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "screenshot": "shot-live.png"
+ },
+ {
+  "page": "carbon-says.html",
+  "audit": {
+   "frames": 720,
+   "hashOk": true,
+   "outSha": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
+   "mode": "live-wasm",
+   "moves": [
+    {
+     "start": 0,
+     "end": 60,
+     "name": "IDLE"
+    },
+    {
+     "start": 60,
+     "end": 150,
+     "name": "WAVE"
+    },
+    {
+     "start": 150,
+     "end": 225,
+     "name": "DUCK"
+    },
+    {
+     "start": 225,
+     "end": 375,
+     "name": "DANCE"
+    },
+    {
+     "start": 375,
+     "end": 465,
+     "name": "BOW"
+    },
+    {
+     "start": 510,
+     "end": 570,
+     "name": "WAVE"
+    },
+    {
+     "start": 570,
+     "end": 660,
+     "name": "DANCE"
+    },
+    {
+     "start": 660,
+     "end": 720,
+     "name": "IDLE"
+    }
+   ]
+  },
+  "webgl": {
+   "ok": true,
+   "vendor": "Google Inc. (NVIDIA)",
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "screenshot": "shot-says.png"
+ },
+ {
+  "page": "carbon-signal-bench.html",
+  "audit": {
+   "tool": "carbon-signal-bench",
+   "version": 1,
+   "ts": "2026-11-27T05:56:48.990Z",
+   "mode": "live-wasm",
+   "frames": 720,
+   "valuesPerFrame": 22,
+   "totalValues": 15840,
+   "outputSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
+   "expectedNativeSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
+   "hashMatchesNative": true,
+   "wasmSha256": "8d4eec4caacd0d21252bc77bd71ba40eb43cdbf77076cf942d855b10a7ca7964",
+   "compilerInBrowser": false,
+   "route": "Carbon LLVM IR -> wasm32-wasi (unofficial)",
+   "issuer": "Dripstatic Studios"
+  },
+  "webgl": {
+   "ok": true,
+   "vendor": "Google Inc. (NVIDIA)",
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "screenshot": "shot-bench.png"
+ }
+]
