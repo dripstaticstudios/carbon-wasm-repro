@@ -10,7 +10,7 @@
   :root{
     --ink:#f2eefc; --dim:#b9b3d9; --violet:#8b7ff0; --sky:#7dd3fc;
     --green:#3ddd84; --amber:#f5b942; --fuchsia:#e879c9; --bg:#0a0a12;
-    --panel:rgba(13,11,26,.82); --line:rgba(139,127,240,.35);
+    --panel:rgba(13,11,26,.9); --line:rgba(139,127,240,.35);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -22,22 +22,24 @@
     background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(4,3,10,.55) 100%)}
   .grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.05;mix-blend-mode:overlay}
   header{position:fixed;top:0;left:0;z-index:5;padding:clamp(16px,3.2vh,30px) clamp(16px,3.4vw,38px);max-width:min(600px,94vw);pointer-events:none}
-  .eyebrow{font-size:clamp(9px,1.3vw,12px);letter-spacing:.34em;font-weight:700;color:var(--green);margin-bottom:9px}
+  .eyebrow{font-size:clamp(9px,1.2vw,11.5px);letter-spacing:.24em;font-weight:800;color:var(--green);margin-bottom:11px;display:flex;align-items:center;gap:10px}
+  .eyebrow:before{content:"";width:22px;height:2px;background:var(--green);flex:none}
   h1{font-family:"Arial Black","Avenir Next Heavy","Segoe UI Black",sans-serif;font-weight:900;
-     font-size:clamp(30px,5.6vw,62px);line-height:.98;letter-spacing:.005em;text-transform:uppercase}
-  h1 .l2{color:var(--violet)}
-  .sub{margin-top:12px;font-size:clamp(12.5px,1.55vw,16.5px);line-height:1.5;color:var(--dim);max-width:47ch}
+     font-size:clamp(30px,5.2vw,60px);line-height:.96;letter-spacing:.005em;text-transform:uppercase;
+     text-shadow:3px 3px 0 #2a1f6b}
+  h1 .l2{background:linear-gradient(90deg,var(--violet),var(--sky) 70%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;display:inline-block}
+  .sub{margin-top:14px;font-size:clamp(12.5px,1.4vw,15.5px);line-height:1.55;color:var(--dim);max-width:40ch}
   .sub b{color:var(--ink)}
   #hud{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:6;
     width:min(780px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line);
-    border-radius:16px;padding:12px 16px 13px}
+    border-radius:16px;padding:12px 16px 13px;box-shadow:0 0 0 1px rgba(61,221,132,.10),inset 3px 0 0 var(--green)}
   #topline{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   #action{font-family:"Arial Black","Segoe UI Black",sans-serif;font-size:12.5px;letter-spacing:.22em;white-space:nowrap;overflow:hidden}
   #action .live{color:var(--green)}
-  #frame{font-size:11px;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+  #frame{font-size:11px;letter-spacing:.14em;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
   #scrub{width:100%;margin:11px 0 10px;appearance:none;-webkit-appearance:none;height:26px;background:transparent;cursor:pointer;display:block}
-  #scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--violet) var(--fill,0%),rgba(139,127,240,.22) var(--fill,0%))}
-  #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--violet);margin-top:-6px}
+  #scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--sky) var(--fill,0%),rgba(139,127,240,.22) var(--fill,0%))}
+  #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--green);margin-top:-6px}
   #scrub::-moz-range-track{height:6px;border-radius:3px;background:rgba(139,127,240,.22)}
   #scrub::-moz-range-progress{height:6px;border-radius:3px;background:var(--violet)}
   #scrub::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--violet)}
@@ -47,6 +49,7 @@
     background:rgba(139,127,240,.10);border:1px solid var(--line);border-radius:999px;
     padding:8px 15px;cursor:pointer}
   button:hover{background:rgba(139,127,240,.24)}
+  #lookBtn{border-color:rgba(61,221,132,.55);color:var(--green)}
   button:focus-visible,#scrub:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
   #streamtag{font-size:11px;color:var(--dim);letter-spacing:.06em;text-align:right}
   #streamtag b{color:var(--green);font-weight:700}
@@ -69,7 +72,13 @@
   @media (max-width:560px){
     #action{font-size:11px;letter-spacing:.14em}
     #action .live{display:none}
-    #streamtag{display:none}
+    #action{font-size:10px;letter-spacing:.1em;min-width:0;text-overflow:ellipsis}
+    #topline{min-width:0}
+    #frame{font-size:10px;letter-spacing:.06em}
+    button{padding:8px 11px;letter-spacing:.1em}
+    .lk,.sub .more{display:none}
+    #controls{gap:6px}
+    #streamtag{width:100%;text-align:left;font-size:10px;margin-top:2px}
     #auditline{display:none}
     header{background:linear-gradient(180deg,rgba(7,6,15,.72),rgba(7,6,15,0));padding-bottom:26px}
     #hud{padding:10px 12px 11px;bottom:10px}
@@ -85,9 +94,9 @@
   <div class="eyebrow">CARBON HAS NO WEB TARGET. GOOGLE SHIPS NONE.</div>
   <h1>CARBON RUNS<br><span class="l2">HERE.</span></h1>
   <p class="sub">The duck below is choreographed <b>live in this tab</b> by code written in
-  Carbon — Google's pre-release language — compiled from its own toolchain.
+  Carbon<span class="more"> — Google's pre-release language — compiled from its own toolchain.
   The numbers it computes are hashed on this page and checked against the native
-  binary's output while you watch.</p>
+  binary's output while you watch</span>.</p>
 </header>
 
 <div id="hud">
@@ -101,6 +110,7 @@
       <button id="playBtn" type="button">PAUSE</button>
       <button id="replayBtn" type="button">REPLAY</button>
       <button id="proofBtn" type="button">PROOF</button>
+      <button id="lookBtn" type="button" aria-label="Switch the duck's look"><span class="lk">LOOK · </span>ENAMEL</button>
     </div>
     <div id="streamtag">Carbon · WebAssembly · output hash <b id="hashtag">checking…</b></div>
   </div>
@@ -120,8 +130,10 @@
     library has no math yet — was written in Carbon and compiled with the
     official nightly toolchain (0.0.0-0.nightly.2026.11.24).</li>
     <li>The compiler's own intermediate code was then threaded through a standard
-    web backend. Four spelling-level adaptations were needed for the older
-    backend; no logic changed — proven below.</li>
+    web backend. Four small adaptations were needed for the older backend:
+    three respellings and one change to the signature of the lifetime markers.
+    No instruction, constant or control flow changed. The matching output hash
+    below is the evidence, not our say-so.</li>
     <li>When this page loaded, that Carbon program <b>ran here</b>, in a small
     WebAssembly sandbox, and computed all 720 frames of the performance
     (15,840 numbers). The duck's positions are Carbon's output, smoothed only
@@ -144,8 +156,10 @@
     <li>Three tiny helper functions from Carbon's core library were re-implemented
     for the web build (a range is a range). Everything else is the compiler's
     own output.</li>
-    <li>Frame blending and the slight squash in the duck's body are drawing
-    choices on this page. The positions themselves are Carbon's, untouched.</li>
+    <li>Frame blending, the slight squash in the duck's body, and the three
+    looks (enamel, chrome, toy) are drawing choices on this page. They change
+    materials and lighting only. The positions themselves are Carbon's,
+    untouched.</li>
     <li>Carbon stays on our watch list: not production-ready, re-check at 0.1.
     This is a proof, not a product claim.</li>
   </ul>
@@ -3942,94 +3956,186 @@ function ball(r,mat,parent){
   const m=new THREE.Mesh(new THREE.SphereGeometry(r,36,26),mat);
   m.castShadow=true;(parent||scene).add(m);return m;
 }
+const LOOKS=["enamel","chrome","toy"];
+let LOOK=LOOKS.includes(qs.get("look"))?qs.get("look"):"enamel";
+const LOOKMATS={};
+function matcap(stops){
+  const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+  const lg=g.createLinearGradient(0,0,0,256);stops.forEach(([o,col])=>lg.addColorStop(o,col));
+  g.fillStyle=lg;g.fillRect(0,0,256,256);
+  const r=g.createRadialGradient(92,78,2,92,78,66);r.addColorStop(0,"rgba(255,255,255,.95)");r.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle=r;g.fillRect(0,0,256,256);
+  const rim=g.createRadialGradient(128,128,88,128,128,128);rim.addColorStop(0,"rgba(232,121,201,0)");rim.addColorStop(1,"rgba(232,121,201,.75)");
+  g.fillStyle=rim;g.fillRect(0,0,256,256);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function buildLooks(){
+  const phys=(col,extra)=>new THREE.MeshPhysicalMaterial(Object.assign({color:col,roughness:0.3,clearcoat:1,clearcoatRoughness:0.12},extra||{}));
+  const body=phys(0xfffbf0,{sheen:0.55,sheenColor:new THREE.Color(0x8b7ff0),sheenRoughness:0.45,iridescence:0.4,iridescenceIOR:1.3,iridescenceThicknessRange:[200,420]});
+  LOOKMATS.enamel={
+    body, wing:phys(0xcfc7ff,{sheen:1,sheenColor:new THREE.Color(0x7dd3fc),sheenRoughness:0.5}),
+    leg:phys(0xf5a623,{roughness:0.4}), beak:phys(0xf5a623,{roughness:0.28}), feet:phys(0xf5a623,{roughness:0.4}),
+    tuft:phys(0x8b7ff0,{roughness:0.35}), eye:phys(0x14101f,{roughness:0.12}),
+    collar:new THREE.MeshStandardMaterial({color:0x3ddd84,roughness:0.5}),
+    ring:0x3ddd84, exposure:1.06
+  };
+  const chrome=matcap([[0,"#d9efff"],[0.36,"#8b7ff0"],[0.5,"#07060f"],[0.52,"#2a2166"],[0.78,"#e879c9"],[1,"#f5b942"]]);
+  const violetC=matcap([[0,"#e6e0ff"],[0.4,"#8b7ff0"],[0.5,"#120e28"],[0.55,"#3a2f9a"],[1,"#7dd3fc"]]);
+  const gold=matcap([[0,"#fff1c4"],[0.4,"#f5b942"],[0.5,"#3a2205"],[0.56,"#a86a12"],[1,"#ffd98a"]]);
+  const fuc=matcap([[0,"#ffd6f1"],[0.4,"#e879c9"],[0.5,"#2a0a22"],[0.56,"#8e2a73"],[1,"#8b7ff0"]]);
+  const grn=matcap([[0,"#d4ffe6"],[0.4,"#3ddd84"],[0.5,"#04210f"],[0.56,"#127a40"],[1,"#7dd3fc"]]);
+  const blk=matcap([[0,"#6b6590"],[0.4,"#14101f"],[1,"#07060f"]]);
+  const mc=t=>new THREE.MeshMatcapMaterial({matcap:t});
+  LOOKMATS.chrome={body:mc(chrome),wing:mc(violetC),leg:mc(gold),beak:mc(gold),feet:mc(gold),tuft:mc(fuc),eye:mc(blk),collar:mc(grn),ring:0x7dd3fc,exposure:1.0};
+  const gc=document.createElement("canvas");gc.width=4;gc.height=1;const gx=gc.getContext("2d");
+  ["#4a4470","#8b86b5","#cfc9ee","#ffffff"].forEach((col,i)=>{gx.fillStyle=col;gx.fillRect(i,0,1,1);});
+  const gm=new THREE.CanvasTexture(gc);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.generateMipmaps=false;gm.colorSpace=THREE.SRGBColorSpace;
+  const toon=col=>new THREE.MeshToonMaterial({color:col,gradientMap:gm});
+  LOOKMATS.toy={body:toon(0xfff6e0),wing:toon(0x7dd3fc),leg:toon(0xf5b942),beak:toon(0xf5b942),feet:toon(0xf5b942),tuft:toon(0x3ddd84),eye:toon(0x14101f),collar:toon(0xe879c9),ring:0xe879c9,exposure:1.1};
+}
+function applyLook(name){
+  LOOK=name;const m=LOOKMATS[name];if(!m||!duck.parts)return;
+  for(const role in duck.parts)duck.parts[role].forEach(me=>{me.material=m[role];});
+  duck.ringMat.color.setHex(m.ring);
+  renderer.toneMappingExposure=m.exposure;
+  duck.outlines.forEach(o=>{o.visible=(name==="toy");});
+  const lb=$("lookBtn");if(lb)lb.innerHTML='<span class="lk">LOOK · </span>'+name.toUpperCase();
+  window.__DSS_LOOK=name;
+  if(FR)renderFrame(curFrame,0);
+}
 function buildScene(){
   const cv=$("gl");
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a0a12,0.026);
+  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a0a12,0.024);
   const bgC=document.createElement("canvas");bgC.width=16;bgC.height=256;
   const bg=bgC.getContext("2d");const gr=bg.createLinearGradient(0,0,0,256);
-  gr.addColorStop(0,"#07060f");gr.addColorStop(0.45,"#1c1440");gr.addColorStop(0.72,"#120e28");gr.addColorStop(1,"#0a0a12");
+  gr.addColorStop(0,"#07060f");gr.addColorStop(0.42,"#1f1550");gr.addColorStop(0.6,"#3a1a5e");gr.addColorStop(0.7,"#1a1236");gr.addColorStop(1,"#0a0a12");
   bg.fillStyle=gr;bg.fillRect(0,0,16,256);
   const bgTex=new THREE.CanvasTexture(bgC);bgTex.colorSpace=THREE.SRGBColorSpace;scene.background=bgTex;
   camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,0.1,100);
-  scene.add(new THREE.HemisphereLight(0x9a8cff,0x0a0a12,0.75));
-  const key=new THREE.DirectionalLight(0xffffff,2.0);
+  scene.add(new THREE.HemisphereLight(0xb3a8ff,0x2a2050,1.25));
+  const key=new THREE.DirectionalLight(0xfff4e0,2.1);
   key.position.set(3.5,6.5,4.5);key.castShadow=true;
   key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-0.0004;
   key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=6;key.shadow.camera.bottom=-2;
   scene.add(key);
-  const rim=new THREE.DirectionalLight(0xe879c9,1.1);rim.position.set(-4,3,-4);scene.add(rim);
-  const fill=new THREE.DirectionalLight(0x7dd3fc,0.5);fill.position.set(-3,1.5,4);scene.add(fill);
-  // aurora glow cards
+  const rim=new THREE.DirectionalLight(0xe879c9,1.5);rim.position.set(-4,3,-4);scene.add(rim);
+  const rim2=new THREE.DirectionalLight(0x7dd3fc,1.0);rim2.position.set(4,2.5,-4);scene.add(rim2);
+  const fill=new THREE.DirectionalLight(0x7dd3fc,0.45);fill.position.set(-3,1.5,4);scene.add(fill);
   const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
     const r=g.createRadialGradient(64,64,2,64,64,64);r.addColorStop(0,"rgba(255,255,255,.85)");r.addColorStop(1,"rgba(255,255,255,0)");
     g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
-  [[0x8b7ff0,-3.4,3.4,-3.5,7],[0xe879c9,3.8,2.6,-4,6],[0x7dd3fc,0,4.6,-4.5,6.5]].forEach(([col,x,y,z,s])=>{
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:0.30,depthWrite:false}));
+  [[0x8b7ff0,-3.4,3.4,-3.5,7],[0xe879c9,3.8,2.6,-4,6],[0x7dd3fc,0,4.6,-4.5,6.5],[0x3ddd84,0.5,0.9,-4.2,5]].forEach(([col,x,y,z,s],i)=>{
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:i===3?0.16:0.30,depthWrite:false}));
     sp.position.set(x,y,z);sp.scale.set(s,s,1);scene.add(sp);});
-  // ground
-  const gC=document.createElement("canvas");gC.width=gC.height=512;const gg=gC.getContext("2d");
-  const rg=gg.createRadialGradient(256,256,20,256,256,256);
-  rg.addColorStop(0,"#2b2160");rg.addColorStop(0.55,"#181233");rg.addColorStop(1,"#0a0a12");
-  gg.fillStyle=rg;gg.fillRect(0,0,512,512);
-  const gTex=new THREE.CanvasTexture(gC);gTex.colorSpace=THREE.SRGBColorSpace;
-  const ground=new THREE.Mesh(new THREE.CircleGeometry(15,64),new THREE.MeshStandardMaterial({map:gTex,roughness:1,metalness:0}));
+  // stage light beams (flat gradient cards, additive)
+  const bmC=document.createElement("canvas");bmC.width=32;bmC.height=256;const bm=bmC.getContext("2d");
+  const bgr=bm.createLinearGradient(0,0,0,256);bgr.addColorStop(0,"rgba(255,255,255,.9)");bgr.addColorStop(1,"rgba(255,255,255,0)");
+  bm.fillStyle=bgr;bm.fillRect(0,0,32,256);
+  const bsx=bm.createLinearGradient(0,0,32,0);bsx.addColorStop(0,"rgba(0,0,0,1)");bsx.addColorStop(0.5,"rgba(0,0,0,0)");bsx.addColorStop(1,"rgba(0,0,0,1)");
+  bm.globalCompositeOperation="destination-out";bm.fillStyle=bsx;bm.fillRect(0,0,32,256);
+  const beamTex=new THREE.CanvasTexture(bmC);
+  [[0x8b7ff0,-2.6,-2.8,0.32],[0x7dd3fc,2.9,-3.0,-0.34]].forEach(([col,x,z,rz])=>{
+    const bmesh=new THREE.Mesh(new THREE.PlaneGeometry(1.7,9.5),new THREE.MeshBasicMaterial({map:beamTex,color:col,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+    bmesh.position.set(x,4.2,z);bmesh.rotation.z=rz;scene.add(bmesh);});
+  // ground: concentric stage marks drawn on a canvas
+  const gC=document.createElement("canvas");gC.width=gC.height=1024;const gg=gC.getContext("2d");
+  const rg=gg.createRadialGradient(512,512,30,512,512,512);
+  rg.addColorStop(0,"#34287a");rg.addColorStop(0.45,"#1b1438");rg.addColorStop(1,"#0a0a12");
+  gg.fillStyle=rg;gg.fillRect(0,0,1024,1024);
+  gg.strokeStyle="rgba(139,127,240,.30)";gg.lineWidth=2;
+  [90,170,260,370,480].forEach(r=>{gg.beginPath();gg.arc(512,512,r,0,6.2832);gg.stroke();});
+  gg.strokeStyle="rgba(125,211,252,.10)";
+  for(let i=0;i<24;i++){const a=i*Math.PI/12;gg.beginPath();gg.moveTo(512+Math.cos(a)*90,512+Math.sin(a)*90);gg.lineTo(512+Math.cos(a)*480,512+Math.sin(a)*480);gg.stroke();}
+  const gTex=new THREE.CanvasTexture(gC);gTex.colorSpace=THREE.SRGBColorSpace;gTex.anisotropy=4;
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(15,64),new THREE.MeshStandardMaterial({map:gTex,roughness:0.9,metalness:0}));
   ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(2.28,2.34,96),new THREE.MeshBasicMaterial({color:0x3ddd84,transparent:true,opacity:0.55,side:THREE.DoubleSide}));
-  ring.rotation.x=-Math.PI/2;ring.position.y=0.005;scene.add(ring);
-  // motes
-  const N=110,pos=new Float32Array(N*3);
-  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*11;pos[i*3+1]=Math.random()*4.6+0.25;pos[i*3+2]=-Math.random()*4-0.5;}
-  const pGeo=new THREE.BufferGeometry();pGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-  const motes=new THREE.Points(pGeo,new THREE.PointsMaterial({map:glowTex,color:0xbdb2ff,size:0.055,transparent:true,opacity:0.65,depthWrite:false}));
+  // under-duck pool of light
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.MeshBasicMaterial({map:glowTex,color:0x3ddd84,transparent:true,opacity:0.30,blending:THREE.AdditiveBlending,depthWrite:false}));
+  pool.rotation.x=-Math.PI/2;pool.position.y=0.004;scene.add(pool);
+  duck.ringMat=new THREE.MeshBasicMaterial({color:0x3ddd84,transparent:true,opacity:0.75,side:THREE.DoubleSide});
+  const ring=new THREE.Mesh(new THREE.RingGeometry(2.28,2.35,96),duck.ringMat);
+  ring.rotation.x=-Math.PI/2;ring.position.y=0.006;scene.add(ring);
+  const ring2=new THREE.Mesh(new THREE.RingGeometry(2.62,2.645,96),new THREE.MeshBasicMaterial({color:0x8b7ff0,transparent:true,opacity:0.5,side:THREE.DoubleSide}));
+  ring2.rotation.x=-Math.PI/2;ring2.position.y=0.006;scene.add(ring2);
+  // motes (palette confetti)
+  const N=130,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  const pal=[0x8b7ff0,0x7dd3fc,0x3ddd84,0xf5b942,0xe879c9].map(h=>new THREE.Color(h));
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*12;pos[i*3+1]=Math.random()*4.8+0.25;pos[i*3+2]=-Math.random()*4-0.5;
+    const c=pal[i%5];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+  const pGeo=new THREE.BufferGeometry();pGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));pGeo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const motes=new THREE.Points(pGeo,new THREE.PointsMaterial({map:glowTex,vertexColors:true,size:0.07,transparent:true,opacity:0.8,depthWrite:false}));
   scene.add(motes);duck.motes=motes;
-  // materials
-  const pearl=new THREE.MeshPhysicalMaterial({color:0xf5f1e8,roughness:0.34,clearcoat:0.65,clearcoatRoughness:0.4,sheen:0.5,sheenColor:new THREE.Color(0x8b7ff0)});
-  const amber=new THREE.MeshStandardMaterial({color:0xf5a623,roughness:0.42});
-  const black=new THREE.MeshPhysicalMaterial({color:0x14101f,roughness:0.18,clearcoat:1});
+  // duck: parts get their materials from the active look
+  const ph=new THREE.MeshBasicMaterial({color:0xffffff});
   duck.group=new THREE.Group();scene.add(duck.group);
-  duck.torso=ball(1,pearl,duck.group);duck.torso.scale.set(0.60,0.68,0.56);
-  duck.tail=ball(0.20,pearl,duck.group);
+  duck.torso=ball(1,ph,duck.group);duck.torso.scale.set(0.60,0.68,0.56);
+  duck.tail=ball(0.20,ph,duck.group);
   duck.headG=new THREE.Group();duck.group.add(duck.headG);
-  const skull=ball(0.365,pearl,duck.headG);skull.scale.set(1,0.96,0.94);
-  duck.tuft=ball(0.10,pearl,duck.headG);duck.tuft.position.set(0,0.33,-0.03);duck.tuft.scale.set(0.8,1.15,0.8);
-  const beak=ball(0.16,amber,duck.headG);beak.scale.set(1.25,0.52,0.95);beak.position.set(0,-0.055,0.27);
-  const eL=ball(0.037,black,duck.headG);eL.position.set(-0.115,0.075,0.285);
-  const eR=ball(0.037,black,duck.headG);eR.position.set(0.115,0.075,0.285);
-  const hL=ball(0.013,new THREE.MeshBasicMaterial({color:0xffffff}),duck.headG);hL.position.set(-0.104,0.088,0.318);
-  const hR=ball(0.013,new THREE.MeshBasicMaterial({color:0xffffff}),duck.headG);hR.position.set(0.126,0.088,0.318);
-  duck.neck=capsule(0.125,pearl);
-  duck.wingLU=capsule(0.088,pearl);duck.wingLL=capsule(0.074,pearl);
-  duck.wingRU=capsule(0.088,pearl);duck.wingRL=capsule(0.074,pearl);
-  duck.legLU=capsule(0.082,pearl);duck.legLL=capsule(0.07,pearl);
-  duck.legRU=capsule(0.082,pearl);duck.legRL=capsule(0.07,pearl);
-  duck.handL=ball(0.095,pearl);duck.handR=ball(0.095,pearl);
-  duck.footL=ball(0.13,amber);duck.footL.scale.set(1.15,0.42,1.5);
-  duck.footR=ball(0.13,amber);duck.footR.scale.set(1.15,0.42,1.5);
+  const skull=ball(0.365,ph,duck.headG);skull.scale.set(1,0.96,0.94);
+  duck.tuft=ball(0.10,ph,duck.headG);duck.tuft.position.set(0,0.33,-0.03);duck.tuft.scale.set(0.8,1.15,0.8);
+  const beak=ball(0.16,ph,duck.headG);beak.scale.set(1.25,0.52,0.95);beak.position.set(0,-0.055,0.27);
+  const eL=ball(0.042,ph,duck.headG);eL.position.set(-0.115,0.075,0.285);
+  const eR=ball(0.042,ph,duck.headG);eR.position.set(0.115,0.075,0.285);
+  const hiMat=new THREE.MeshBasicMaterial({color:0xffffff});
+  const hL=ball(0.014,hiMat,duck.headG);hL.position.set(-0.104,0.09,0.322);
+  const hR=ball(0.014,hiMat,duck.headG);hR.position.set(0.126,0.09,0.322);
+  const sk=ball(0.007,new THREE.MeshBasicMaterial({color:0x7dd3fc}),duck.headG);sk.position.set(-0.13,0.052,0.325);
+  const sk2=ball(0.007,new THREE.MeshBasicMaterial({color:0x7dd3fc}),duck.headG);sk2.position.set(0.10,0.052,0.325);
+  [-1,1].forEach(s=>{const bl=ball(0.07,new THREE.MeshBasicMaterial({color:0xe879c9,transparent:true,opacity:0.55,depthWrite:false}),duck.headG);
+    bl.scale.set(1,0.62,0.35);bl.position.set(s*0.2,-0.035,0.27);bl.rotation.y=s*0.55;bl.castShadow=false;});
+  duck.neck=capsule(0.125,ph);
+  duck.wingLU=capsule(0.088,ph);duck.wingLL=capsule(0.074,ph);
+  duck.wingRU=capsule(0.088,ph);duck.wingRL=capsule(0.074,ph);
+  duck.legLU=capsule(0.082,ph);duck.legLL=capsule(0.07,ph);
+  duck.legRU=capsule(0.082,ph);duck.legRL=capsule(0.07,ph);
+  duck.handL=ball(0.095,ph);duck.handR=ball(0.095,ph);
+  duck.footL=ball(0.13,ph);duck.footL.scale.set(1.15,0.42,1.5);
+  duck.footR=ball(0.13,ph);duck.footR.scale.set(1.15,0.42,1.5);
+  duck.collar=new THREE.Mesh(new THREE.TorusGeometry(0.175,0.052,14,44),ph);duck.collar.castShadow=true;scene.add(duck.collar);
+  duck.parts={
+    body:[duck.torso,duck.tail,skull,duck.neck],
+    wing:[duck.wingLU,duck.wingLL,duck.wingRU,duck.wingRL,duck.handL,duck.handR],
+    leg:[duck.legLU,duck.legLL,duck.legRU,duck.legRL],
+    beak:[beak],feet:[duck.footL,duck.footR],tuft:[duck.tuft],eye:[eL,eR],collar:[duck.collar]
+  };
+  // toy-look outlines: inverted hulls, only visible in the toy look
+  const olMat=new THREE.MeshBasicMaterial({color:0x120d26,side:THREE.BackSide});
+  duck.outlines=[];
+  for(const role in duck.parts){if(role==="eye")continue;duck.parts[role].forEach(me=>{
+    const o=new THREE.Mesh(me.geometry,olMat);o.scale.setScalar(role==="collar"?1.14:1.08);o.visible=false;o.castShadow=false;me.add(o);duck.outlines.push(o);});}
+  buildLooks();
   // DSS medallion: the studio's ORIGINAL artwork file, embedded unmodified;
   // at draw time the texture is cropped to the drip itself (margins only —
   // the drip's pixels are the file's own, untouched).
   const ogImg=new Image();
-  ogImg.onload=()=>{const cv=document.createElement("canvas");cv.width=cv.height=480;const cx=cv.getContext("2d");
-    cx.drawImage(ogImg,280,58,470,470,0,0,480,480);
-    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;duck.badge.material.map=tx;duck.badge.material.needsUpdate=true;};
+  ogImg.onload=()=>{const cv=document.createElement("canvas");cv.width=cv.height=470;const cx=cv.getContext("2d");
+    cx.drawImage(ogImg,280,58,470,470,0,0,470,470);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;duck.badge.material.map=tx;duck.badge.material.needsUpdate=true;if(FR)renderFrame(curFrame,0);};
   ogImg.src="data:image/png;base64,"+OG_B64;
-  duck.badgeFrame=new THREE.Mesh(new THREE.CircleGeometry(0.352,48),new THREE.MeshBasicMaterial({color:0x8b7ff0}));
+  duck.badgeFrame=new THREE.Mesh(new THREE.CircleGeometry(0.352,48),new THREE.MeshBasicMaterial({color:0xf5b942}));
   scene.add(duck.badgeFrame);
-  duck.badge=new THREE.Mesh(new THREE.CircleGeometry(0.33,48),new THREE.MeshBasicMaterial({transparent:false}));
+  duck.badge=new THREE.Mesh(new THREE.CircleGeometry(0.33,48),new THREE.MeshBasicMaterial({transparent:false,toneMapped:false}));
   scene.add(duck.badge);
+  applyLook(LOOK);
   fit();
+}
+let dprCap=2,slowWin=0;
+function adaptDpr(fps){
+  if(!fps||fps>=28){slowWin=0;return;}
+  if(++slowWin>=2){slowWin=0;const cur=renderer.getPixelRatio();if(cur>0.75){dprCap=Math.max(0.75,cur-0.15);fit();}}
 }
 function fit(){
   if(!renderer)return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,dprCap));window.__DSS_DPR=renderer.getPixelRatio();
   renderer.setSize(innerWidth,innerHeight);
   camera.aspect=innerWidth/innerHeight;
   const a=camera.aspect;
-  camera.position.z=a<0.62?9.6:(a<0.9?8.2:7.3);duck.lookY=a<0.62?1.46:1.24;
+  camera.position.z=a<0.62?9.9:(a<0.9?8.6:8.1);duck.lookY=a<0.62?1.72:1.34;
+  duck.sx=a>1.25?-1.35:0;
   camera.updateProjectionMatrix();
 }
 addEventListener("resize",fit);
@@ -4067,6 +4173,9 @@ function applyPose(f){
   }
   duck.tail.position.copy(hip).add(new THREE.Vector3((hip.x-neck.x)*0.4,0.18,-0.30));
   duck.headG.position.copy(head).add(new THREE.Vector3(0,0.12,0.02));
+  {const cp=neck.clone().lerp(duck.headG.position.clone().add(new THREE.Vector3(0,-0.10,0)),0.12);
+   const cd=new THREE.Vector3().subVectors(duck.headG.position,neck).normalize();
+   duck.collar.position.copy(cp);duck.collar.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),cd);}
   duck.headG.rotation.z=THREE.MathUtils.clamp((hip.x-head.x)*0.35,-0.3,0.3);
   limb(duck.neck,neck,duck.headG.position.clone().add(new THREE.Vector3(0,-0.10,0)));
   const shL=neck.clone().lerp(hip,0.22);shL.x-=0.29;shL.y+=0.03;
@@ -4083,13 +4192,13 @@ function applyPose(f){
 function renderFrame(f,ts){
   applyPose(f);
   const t=f/60;
-  camera.position.x=Math.sin(t*0.11)*0.35+ (duck.px||0);
+  camera.position.x=Math.sin(t*0.11)*0.35+(duck.px||0)+(duck.sx||0);
   camera.position.y=1.82+Math.sin(t*0.17)*0.05;
-  camera.lookAt(0,duck.lookY||1.24,0);
+  camera.lookAt(duck.sx||0,duck.lookY||1.24,0);
   if(duck.motes)duck.motes.rotation.y=t*0.008;
   renderer.render(scene,camera);
   audit.frames++;const now=performance.now();
-  if(now-audit.last>=1000){audit.fps=Math.round(audit.frames*1000/(now-audit.last));audit.frames=0;audit.last=now;drawAudit(f);}
+  if(now-audit.last>=1000){audit.fps=Math.round(audit.frames*1000/(now-audit.last));audit.frames=0;audit.last=now;drawAudit(f);if(playing&&!reduced1)adaptDpr(audit.fps);}
 }
 function drawAudit(f){
   const info=renderer.info.render;
@@ -4118,6 +4227,7 @@ playBtn.addEventListener("click",()=>{playing=!playing;playBtn.textContent=playi
 $("replayBtn").addEventListener("click",()=>{curFrame=0;playing=true;playBtn.textContent="PAUSE";});
 $("gl").addEventListener("pointerdown",e=>{duck.px=0;playing=!playing;playBtn.textContent=playing?"PAUSE":"PLAY";});
 addEventListener("pointermove",e=>{duck.px=((e.clientX/innerWidth)-0.5)*0.3;});
+$("lookBtn").addEventListener("click",()=>{applyLook(LOOKS[(LOOKS.indexOf(LOOK)+1)%LOOKS.length]);});
 const proofEl=$("proof");
 $("proofBtn").addEventListener("click",()=>proofEl.classList.add("open"));
 $("proofClose").addEventListener("click",()=>proofEl.classList.remove("open"));
