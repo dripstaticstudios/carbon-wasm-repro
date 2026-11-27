@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon runs in the browser — Dripstatic Studios</title>
+<style>
+  body { margin:0; background:#0d0a1a; color:#e8e4f5; font-family: system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .kick { color:#7ee2a8; letter-spacing:.18em; font-size:12px; font-weight:700; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height:1.02; margin: 12px 0 16px; }
+  h1 span { color:#a78bfa; }
+  p { color:#b9b2d0; line-height:1.55; }
+  code { color:#7ee2a8; }
+  a.card { display:block; margin:14px 0; padding:18px 20px; border:1px solid #3b3260;
+           border-radius:14px; background:#171231; color:#e8e4f5; text-decoration:none; }
+  a.card:hover { border-color:#7ee2a8; }
+  a.card b { font-size:18px; }
+  a.card small { display:block; color:#b9b2d0; margin-top:4px; line-height:1.45; }
+  .foot { margin-top:36px; font-size:13px; color:#8d86ab; }
+  .foot a { color:#a78bfa; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kick">DRIPSTATIC STUDIOS · REFEREE'S CHALLENGE</div>
+  <h1>CARBON RUNS <span>HERE.</span></h1>
+  <p>Google's experimental Carbon language has <b>no web target</b> — its
+  toolchain refuses every WebAssembly triple with
+  <code>"No available targets are compatible"</code>. Yet these pages run a
+  Carbon program <b>live in your tab</b> as WebAssembly, hash its output on
+  the page, and check it against the native binary's hash
+  (<code>cbe5cfbd…</code>) while you watch. The Carbon <i>compiler</i> does
+  not run in the browser; compiled Carbon code does. Reproduce it or break
+  it — the full repro pack is in the
+  <a href="https://github.com/dripstaticstudios/carbon-wasm-repro">repository</a>.</p>
+
+  <a class="card" href="browser/carbon-live.html"><b>▶ Lane 1 — Carbon Live</b>
+    <small>The duck, choreographed live by Carbon code in this tab. 3D, real-time, hash-verified on the page.</small></a>
+  <a class="card" href="browser/carbon-says.html"><b>▶ Lane 2 — Carbon Says</b>
+    <small>The game: watch the routine Carbon computed, tap each move's name before it ends. 8 moves.</small></a>
+  <a class="card" href="browser/carbon-signal-bench.html"><b>▶ Lane 3 — Signal Bench</b>
+    <small>The dev/agent tool: all 15,840 Carbon-computed values as trajectories, with a machine-readable receipt.</small></a>
+
+  <p class="foot">Verified twice in the lab (Duckie + an independent rebuild by a second
+  agent) and on real hardware (NVIDIA GeForce RTX 5080) —
+  see <code>HARDWARE-PLAYTHROUGH-2026-11-27.md</code> in the repo.<br>
+  © 2026 Dripstatic Studios LLC. All rights reserved. Published for verification;
+  no reuse license is granted — see <code>LICENSE</code>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+© 2026 Dripstatic Studios LLC. All rights reserved.
+
+This repository is published so that anyone can READ and REPRODUCE the
+verification described in the README — running the repro script and the
+browser pages to check the claim is the entire point, and that use is
+welcome.
+
+No license is granted to reuse, redistribute, modify, or incorporate
+this code, text, or media into other works, commercially or otherwise,
+without prior written permission from Dripstatic Studios LLC.
+
+Third-party components keep their own licenses (including Carbon /
+LLVM, Apache-2.0 with LLVM Exceptions, and three.js, MIT). This notice
+covers the original work of Dripstatic Studios in this repository.
