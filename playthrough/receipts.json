@@ -12,7 +12,7 @@
    "mode": "live-wasm",
    "carbonOutputSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
    "hashMatchesNative": true,
-   "wasmSha256": "8d4eec4caacd0d21252bc77bd71ba40eb43cdbf77076cf942d855b10a7ca7964",
+   "wasmSha256": "99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17",
    "carbonFrames": 720,
    "carbonValues": 15840
   },
@@ -93,7 +93,7 @@
    "outputSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
    "expectedNativeSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
    "hashMatchesNative": true,
-   "wasmSha256": "8d4eec4caacd0d21252bc77bd71ba40eb43cdbf77076cf942d855b10a7ca7964",
+   "wasmSha256": "99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17",
    "compilerInBrowser": false,
    "route": "Carbon LLVM IR -> wasm32-wasi (unofficial)",
    "issuer": "Dripstatic Studios"

@@ -36,7 +36,7 @@ ps_5_0, D3D11)** · vendor "Google Inc. (NVIDIA)".
   `live-wasm`. Screenshot eye-inspected: puppet mid-WAVE, correct pose.
 - **carbon-signal-bench.html** — CARBON_RECEIPT: outputSha256 =
   expectedNativeSha256 = cbe5cfbd…, hashMatchesNative **true**, frames
-  720, totalValues 15,840, wasmSha256 8d4eec4c…. Screenshot eye-inspected:
+  720, totalValues 15,840, wasmSha256 99f2ce70…. Screenshot eye-inspected:
   all joint trajectories inside the plot frame.
 
 Full machine receipts: `playthrough/receipts.json`; screenshots:

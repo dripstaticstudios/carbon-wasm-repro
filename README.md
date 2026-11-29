@@ -22,7 +22,7 @@ units × 10000). Built three ways, the outputs must be **byte-identical**:
 - The WebAssembly module's own hash is **not** an invariant: the IR
   carries debug metadata (including source paths), so the module bytes
   vary between build directories. The module embedded in the web page
-  hashes to `8d4eec4caacd0d21252bc77bd71ba40eb43cdbf77076cf942d855b10a7ca7964`;
+  hashes to `99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17`;
   a from-the-pack rebuild in a different directory produced
   `a2db0ec277177098372b47e642290bb08bf9d6d7e7539053b6b289f2d9463cea` —
   different bytes, **identical output**, which is the invariant that
