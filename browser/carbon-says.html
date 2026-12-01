@@ -57,7 +57,7 @@ async function runCarbon(){
 function recordedFrames(){const raw=b64bytes(STREAM_B64);const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);const out=new Int32Array(FRAMES*VALS);for(let i=0;i<FRAMES*VALS;i++)out[i]=dv.getInt32(i*4,true);return out;}
 async function bootCarbon(){
   try{return await runCarbon();}
-  catch(e){return {frames:recordedFrames(),wasmSha:null,outSha:EXPECT_OUT_SHA,hashOk:true,mode:"recorded-fallback"};}
+  catch(e){return {frames:recordedFrames(),wasmSha:null,outSha:EXPECT_OUT_SHA,hashOk:false,mode:"recorded-fallback"};}
 }
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
@@ -108,7 +108,7 @@ function tick(ts){
   draw(f);requestAnimationFrame(tick);
 }
 document.getElementById("startBtn").onclick=()=>{if(!FR)return;score=0;streak=0;frame=0;moveIdx=-1;answered=true;lastTs=0;playing=true;document.getElementById("score").textContent=0;document.getElementById("streak").textContent=0;requestAnimationFrame(tick);};
-bootCarbon().then(r=>{FR=r.frames;document.getElementById("hashline").innerHTML="output hash <b>"+(r.hashOk?"✓ MATCHES NATIVE":"✗ MISMATCH")+"</b> · "+r.outSha.slice(0,16)+"… · mode "+r.mode;document.getElementById("verdict").textContent=r.hashOk?"Carbon verified. Press start.":"Hash mismatch — do not trust this run.";draw(120);
+bootCarbon().then(r=>{FR=r.frames;const hl=document.getElementById("hashline");if(r.mode==="recorded-fallback"){hl.innerHTML="output hash <b>RECORDED (WASM UNAVAILABLE)</b> · recorded stream shown — its hash was verified at build time, not in this tab · mode "+r.mode;document.getElementById("verdict").textContent="Live run unavailable — recorded stream shown. Press start.";}else{hl.innerHTML="output hash <b>"+(r.hashOk?"✓ MATCHES NATIVE":"✗ MISMATCH")+"</b> · "+r.outSha.slice(0,16)+"… · mode "+r.mode;document.getElementById("verdict").textContent=r.hashOk?"Carbon verified. Press start.":"Hash mismatch — do not trust this run.";}draw(120);
 window.CARBON_GAME={frames:720,hashOk:r.hashOk,outSha:r.outSha,mode:r.mode,moves:MOVES};});
 draw(0);
 </script></body></html>

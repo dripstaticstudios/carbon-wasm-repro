@@ -5,10 +5,10 @@
  {
   "page": "carbon-live.html",
   "audit": {
-   "calls": 32,
-   "triangles": 30252,
+   "calls": 43,
+   "triangles": 39138,
    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-   "frame": 63,
+   "frame": 55,
    "mode": "live-wasm",
    "carbonOutputSha256": "cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb",
    "hashMatchesNative": true,
@@ -85,7 +85,7 @@
   "audit": {
    "tool": "carbon-signal-bench",
    "version": 1,
-   "ts": "2026-11-27T05:56:48.990Z",
+   "ts": "2026-11-30T02:58:37.889Z",
    "mode": "live-wasm",
    "frames": 720,
    "valuesPerFrame": 22,

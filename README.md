@@ -19,14 +19,16 @@ units × 10000). Built three ways, the outputs must be **byte-identical**:
 
 - expected output SHA-256:
   `cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb`
-- The WebAssembly module's own hash is **not** an invariant: the IR
-  carries debug metadata (including source paths), so the module bytes
-  vary between build directories. The module embedded in the web page
-  hashes to `99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17`;
-  a from-the-pack rebuild in a different directory produced
-  `a2db0ec277177098372b47e642290bb08bf9d6d7e7539053b6b289f2d9463cea` —
-  different bytes, **identical output**, which is the invariant that
-  matters and the one the checker enforces.
+- The module embedded in the web page is a **stripped build** — no
+  debug info, which is also why it carries no build-machine paths.
+  Rebuilt with the pack's exact configuration (the strip flags in
+  `repro.sh` step 4), the module hash **is** reproducible across build
+  directories — `99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17` —
+  and the checker enforces it. (An *unstripped* build does vary between
+  directories: the IR carries debug metadata, including source paths.)
+  The **output** hash above remains the primary invariant — the one that
+  must match even if a different zig version produces a different
+  module.
 
 ## Run it
 

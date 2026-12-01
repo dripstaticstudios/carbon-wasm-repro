@@ -3,6 +3,8 @@
 # Rebuilds the Carbon program three ways and checks all three outputs are
 # byte-identical: (1) native binary, (2) WebAssembly under Node WASI,
 # (3) the expected hash shipped in this pack.
+# Step 4 builds the wasm with the same strip configuration as the module
+# shipped in the browser pages, so the script checks the module hash too.
 #
 # You need (env vars or defaults):
 #   CARBON  — path to the `carbon` binary of toolchain
@@ -15,6 +17,7 @@ cd "$(dirname "$0")"
 CARBON="${CARBON:?set CARBON to the pinned carbon toolchain binary}"
 ZIG="${ZIG:?set ZIG to a zig binary}"
 EXPECTED="cbe5cfbd7a361e3e6e7243384a5fe24c231bfead558e2725fc0cd455f29cadeb"
+EXPECTED_WASM="99f2ce70f1d73dc96860e57fc0ab182859289c23cec5e1b4c36fddcd6a205e17"
 fail(){ echo "FAIL: $1"; exit 1; }
 
 echo "== 1/5 native build (Carbon toolchain) =="
@@ -48,10 +51,12 @@ src = re.sub(r'(call void @llvm\.lifetime\.(?:start|end)\.p0\()ptr ', r'\g<1>i64
 open('pose_stream_wasm.ll','w').write(src)
 PYEOF
 
-echo "== 4/5 WebAssembly build (zig cc, wasm32-wasi) =="
-"$ZIG" cc -target wasm32-wasi -O2 pose_stream_wasm.ll shim.c -o pose_stream.wasm || fail "zig cc wasm build"
+echo "== 4/5 WebAssembly build (zig cc, wasm32-wasi, stripped — the shipped module's configuration) =="
+"$ZIG" cc -target wasm32-wasi -O2 -g0 -ffile-prefix-map="$PWD=/build" -fdebug-prefix-map="$PWD=/build" -Wl,--strip-all pose_stream_wasm.ll shim.c -o pose_stream.wasm || fail "zig cc wasm build"
 H_WASM=$(sha256sum pose_stream.wasm | cut -d' ' -f1)
-echo "wasm sha256: $H_WASM (informational only — module bytes vary with build paths; the OUTPUT hash below is the invariant)"
+echo "wasm sha256: $H_WASM"
+[ "$H_WASM" = "$EXPECTED_WASM" ] || fail "wasm module hash != shipped module ($EXPECTED_WASM) — module bytes differ; the OUTPUT hash below remains the primary invariant"
+echo "module hash matches the module shipped in the browser pages"
 
 echo "== 5/5 run the wasm under Node WASI, compare all three =="
 node --experimental-wasi-unstable-preview1 run_wasi.mjs pose_stream.wasm wasm-out.log 2>/dev/null || fail "wasm run"

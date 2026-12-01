@@ -63,7 +63,7 @@ async function runCarbon(){
 function recordedFrames(){const raw=b64bytes(STREAM_B64);const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);const out=new Int32Array(FRAMES*VALS);for(let i=0;i<FRAMES*VALS;i++)out[i]=dv.getInt32(i*4,true);return out;}
 async function bootCarbon(){
   try{return await runCarbon();}
-  catch(e){return {frames:recordedFrames(),wasmSha:null,outSha:EXPECT_OUT_SHA,hashOk:true,mode:"recorded-fallback"};}
+  catch(e){return {frames:recordedFrames(),wasmSha:null,outSha:EXPECT_OUT_SHA,hashOk:false,mode:"recorded-fallback"};}
 }
 
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
@@ -97,7 +97,7 @@ bootCarbon().then(r=>{FR=r.frames;
   RECEIPT={tool:"carbon-signal-bench",version:1,ts:new Date().toISOString(),mode:r.mode,frames:720,valuesPerFrame:22,totalValues:15840,outputSha256:r.outSha,expectedNativeSha256:EXPECT_OUT_SHA,hashMatchesNative:r.hashOk,wasmSha256:r.wasmSha,compilerInBrowser:false,route:"Carbon LLVM IR -> wasm32-wasi (unofficial)",issuer:"Dripstatic Studios"};
   window.CARBON_RECEIPT=RECEIPT;
   document.getElementById("receipt").textContent=JSON.stringify(RECEIPT,null,2);
-  document.getElementById("hashline").innerHTML="hash <b>"+(r.hashOk?"✓ MATCHES NATIVE":"✗ MISMATCH")+"</b>";
+  document.getElementById("hashline").innerHTML=r.mode==="recorded-fallback"?"hash <b>RECORDED (WASM UNAVAILABLE)</b> · verified at build time, not in this tab":("hash <b>"+(r.hashOk?"✓ MATCHES NATIVE":"✗ MISMATCH")+"</b>");
   stats();draw();});
 document.getElementById("copyBtn").onclick=async()=>{if(!RECEIPT)return;try{await navigator.clipboard.writeText(JSON.stringify(RECEIPT,null,2));document.getElementById("copied").textContent="copied ✓";}catch(e){document.getElementById("copied").textContent="copy blocked — select the text below";}};
 document.getElementById("dlBtn").onclick=()=>{if(!RECEIPT)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(RECEIPT,null,2)],{type:"application/json"}));a.download="carbon-receipt.json";a.click();};
